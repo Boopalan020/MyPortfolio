@@ -12,7 +12,9 @@ Single-page personal portfolio. Next.js 16 (App Router, Turbopack) + React 19 + 
 
 ## Adding a certification
 
-Append an entry to the `certifications` array in `src/data/resume.ts` (`Certification` interface: `name`, `issuer`, `issueDate`, `expiryDate?`, `credentialId?`, `description`, `skills[]`, `badgeImage`, `credentialUrl`). `Certifications.tsx` and the `.cert-flip-*` classes in `globals.css` are fully generic — no component/CSS changes are needed for a new entry.
+Append an entry to the `certifications` array in `src/data/resume.ts` (`Certification` interface: `name`, `issuer`, `issueDate`, `expiryDate?`, `credentialId?`, `description`, `skills[]`, `badgeImage`, `credentialUrl`). `Certifications.tsx` renders a "badge wall" — each entry is a square tile showing only the badge image, a `credentialId` chip (top-left), and a verify-on-hover link out to `credentialUrl`; `description`/`skills` are kept in the data (useful metadata, e.g. if the design changes again) but intentionally unrendered, since the badge artwork already carries the certification name. Fully generic — no component/CSS changes are needed for a new entry.
+
+When self-hosting a new badge image under `public/images/certs/`, fetch Credly's resized endpoint (`https://images.credly.com/size/680x680/images/{uuid}/blob`), not the full-resolution original (`images/{uuid}/blob`) — the original renders noticeably lighter/washed-out and won't match the other badges' tone.
 
 To extract badge details (issue date, expiry, credential ID, skills) from a Credly public badge link, see the `credly-badge-extraction` memory — Credly badge pages are JS-rendered SPAs, so use the public OBI JSON API rather than fetching the page HTML.
 
