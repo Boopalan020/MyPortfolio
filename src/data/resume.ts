@@ -399,6 +399,23 @@ export const certifications: Certification[] = [
     badgeImage: "/images/certs/sap-build-developer.png",
     credentialUrl: "https://www.credly.com/badges/128d2007-4b9f-4a48-a1af-8626fa369d08/public_url",
   },
+  {
+    name: "SAP Certified - Integration Developer",
+    issuer: "SAP",
+    issueDate: "Aug 2026",
+    expiryDate: "Aug 2027",
+    description:
+      "Validates the fundamental and core knowledge required of the SAP Integration Developer profile, proving an overall understanding and in-depth technical skills to participate as a member of a project team in a mentored role.",
+    skills: [
+      "Enterprise Application Integration",
+      "Application Programming Interface (API)",
+      "Cloud Application Development",
+      "SAP Business Technology Platform",
+      "Application Development",
+    ],
+    badgeImage: "/images/certs/integration-developer.png",
+    credentialUrl: "https://www.credly.com/badges/78e31240-f676-4aa8-946a-ba1b559ce18e/public_url",
+  },
 ];
 
 export const testimonials: Testimonial[] = [
