@@ -19,9 +19,23 @@ function getServerSnapshot(): Theme {
   return "dark";
 }
 
-function setTheme(theme: Theme) {
+function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // storage unavailable (private mode): the theme still applies for this visit
+  }
+}
+
+/** Cross-fade the switch with a View Transition where supported, unless the visitor prefers reduced motion. */
+function setTheme(theme: Theme) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || typeof document.startViewTransition !== "function") {
+    applyTheme(theme);
+    return;
+  }
+  document.startViewTransition(() => applyTheme(theme));
 }
 
 export default function ThemeToggle() {
@@ -32,7 +46,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-glass-border bg-glass text-foreground shadow-[var(--glass-shadow)] backdrop-blur-md backdrop-saturate-150 transition-colors hover:border-accent hover:text-accent"
+      className="flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-foreground"
     >
       {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
     </button>

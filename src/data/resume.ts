@@ -62,7 +62,11 @@ export interface Testimonial {
   name: string;
   title: string;
   company: string;
+  /** Where the recommendation can be read in its original form (e.g. LinkedIn). */
+  sourceUrl?: string;
 }
+
+const LINKEDIN_RECOMMENDATIONS_URL = "https://www.linkedin.com/in/boopalan020/details/recommendations/";
 
 export const contact: ContactInfo = {
   name: "Boopalan M",
@@ -75,6 +79,9 @@ export const contact: ContactInfo = {
   githubUrl: "https://github.com/Boopalan020",
   resumeUrl: "/Boopalan_M_Resume.pdf",
 };
+
+/** One-line pitch shown under the title in the hero (keep it short; the About summary carries the detail). */
+export const tagline = "From classic ABAP to SAP BTP — S/4HANA builds, automation and CAP integrations across SD & MM.";
 
 export const summary =
   "I am an SAP ABAP and SAP BTP Consultant with almost five years of hands-on experience, delivering S/4HANA implementations, building automation solutions on BTP, and developing integrations using SAP CAP. My expertise spans ABAP, CDS, OData, SAP CAP, UI5, Adobe Forms, and a basic working understanding of the ABAP RESTful Application Programming Model (RAP) for service-oriented and clean-core aligned development. I have also worked closely with SD and MM processes in both enterprise and migration projects, giving me strong techno-functional exposure.";
@@ -426,6 +433,7 @@ export const testimonials: Testimonial[] = [
     name: "Goutham Arumugam",
     title: "Practice Lead, BTP Architect",
     company: "IT-Resonance Inc",
+    sourceUrl: LINKEDIN_RECOMMENDATIONS_URL,
   },
   {
     quote:
@@ -433,5 +441,6 @@ export const testimonials: Testimonial[] = [
     name: "Gaja Abhinenyu Amsaraju",
     title: "SAP BTP Architect",
     company: "IT-Resonance Inc",
+    sourceUrl: LINKEDIN_RECOMMENDATIONS_URL,
   },
 ];

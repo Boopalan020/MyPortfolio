@@ -1,45 +1,68 @@
-import { ExternalLink } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowUpRight } from "lucide-react";
 import Section from "@/components/Section";
-import Reveal from "@/components/Reveal";
 import { certifications } from "@/data/resume";
+
+/** "SAP Certified - Solution Architect - SAP BTP" -> "Solution Architect – SAP BTP" */
+function shortName(name: string) {
+  return name.replace(/^SAP Certified\s*-\s*/i, "").replace(/\s+-\s+/g, " – ");
+}
 
 export default function Certifications() {
   return (
     <Section
       id="certifications"
-      eyebrow="Certifications"
-      title="Verified credentials"
-      description="Industry certifications validating hands-on SAP expertise. Click a badge to verify it on Credly."
-      tone="blue"
+      title="Certifications"
+      description="Current SAP certifications, each one verifiable on Credly."
     >
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="space-y-3">
         {certifications.map((cert, i) => (
-          <Reveal key={cert.name} delay={i * 0.08}>
+          <li key={cert.name}>
             <a
               href={cert.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Verify ${cert.name} on Credly`}
-              className="group relative block aspect-square overflow-hidden rounded-2xl border border-border bg-surface outline-none transition-colors hover:border-accent/50 focus-visible:ring-2 focus-visible:ring-accent"
+              style={{ "--i": i } as CSSProperties}
+              className="cert-row group -mx-3 flex items-center gap-4 rounded-xl border border-transparent p-3 transition-colors hover:border-border hover:bg-surface sm:-mx-4 sm:gap-5 sm:p-4"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={cert.badgeImage}
-                alt={cert.name}
+                alt=""
+                width={72}
+                height={72}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="cert-badge h-16 w-16 shrink-0 rounded-lg object-cover ring-1 ring-border sm:h-[72px] sm:w-[72px]"
               />
-              {cert.credentialId && (
-                <span className="absolute left-2 top-2 rounded-full border border-glass-border bg-glass px-2.5 py-1 font-mono text-[11px] text-foreground shadow-[var(--glass-shadow)] backdrop-blur-md backdrop-saturate-150">
-                  {cert.credentialId}
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug text-foreground">
+                  SAP Certified · {shortName(cert.name)}
                 </span>
-              )}
-              <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-glass-border bg-glass text-foreground opacity-0 shadow-[var(--glass-shadow)] backdrop-blur-md backdrop-saturate-150 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-                <ExternalLink size={13} />
+                <span className="tabular mt-1 block text-sm text-muted">
+                  {cert.credentialId && <span className="whitespace-nowrap">Exam {cert.credentialId}</span>}
+                  {cert.credentialId && " · "}
+                  <span className="whitespace-nowrap">Issued {cert.issueDate}</span>
+                  {cert.expiryDate && (
+                    <>
+                      {" · "}
+                      <span className="whitespace-nowrap">Valid to {cert.expiryDate}</span>
+                    </>
+                  )}
+                </span>
+                <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                  Verify on Credly
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </span>
               </span>
             </a>
-          </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }

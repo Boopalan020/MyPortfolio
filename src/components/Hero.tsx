@@ -1,111 +1,119 @@
-"use client";
-
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
-import { contact } from "@/data/resume";
+import { BadgeCheck, Download, Mail, MapPin } from "lucide-react";
+import SideNav from "@/components/SideNav";
+import ThemeToggle from "@/components/ThemeToggle";
+import GithubIcon from "@/components/icons/GithubIcon";
+import LinkedinIcon from "@/components/icons/LinkedinIcon";
+import { certifications, contact, tagline } from "@/data/resume";
 
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-};
+const certYears = Array.from(
+  new Set(certifications.map((cert) => cert.issueDate.split(" ").pop()))
+).join(" & ");
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
+const SOCIALS = [
+  { label: "LinkedIn", href: contact.linkedinUrl, icon: LinkedinIcon },
+  { label: "GitHub", href: contact.githubUrl, icon: GithubIcon },
+  { label: "Email", href: `mailto:${contact.email}`, icon: Mail },
+];
 
-const photoReveal: Variants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
-
+/** Intro column: sticky on desktop, the top of the page on mobile. */
 export default function Hero() {
   return (
-    <section id="hero" className="relative overflow-hidden pt-16 pb-20 sm:pt-36 sm:pb-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "radial-gradient(60rem 30rem at 50% -10%, rgba(59,167,255,0.16), transparent 60%)",
-        }}
-      />
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="section-container grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]"
-      >
-        <div className="order-2 lg:order-1">
-          <motion.a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.location)}`}
-            target="_blank"
-            rel="noreferrer"
-            variants={item}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass px-4 py-1.5 font-mono text-sm text-muted shadow-[var(--glass-shadow)] backdrop-blur-md backdrop-saturate-150 transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            <MapPin size={14} className="text-accent" />
-            {contact.location}
-          </motion.a>
+    <header
+      id="hero"
+      className="flex flex-col justify-between pt-10 pb-8 lg:sticky lg:top-0 lg:h-screen lg:w-[46%] lg:py-16"
+    >
+      <div>
+        <Image
+          src="/images/profile-v2.jpg"
+          alt={`Portrait of ${contact.name}`}
+          width={800}
+          height={800}
+          priority
+          sizes="96px"
+          className="h-20 w-20 rounded-full object-cover ring-1 ring-border sm:h-24 sm:w-24 lg:h-20 lg:w-20"
+        />
 
-          <motion.h1
-            variants={item}
-            className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-6xl"
-          >
-            {contact.name}
-          </motion.h1>
-          <motion.p variants={item} className="mt-4 max-w-2xl text-xl font-medium text-accent sm:text-2xl">
-            {contact.title}
-          </motion.p>
-          <motion.p variants={item} className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Almost five years delivering S/4HANA implementations, BTP automation, and SAP CAP
-            integrations — with hands-on techno-functional exposure across SD and MM.
-          </motion.p>
+        <h1 className="mt-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{contact.name}</h1>
+        <p className="mt-3 text-lg font-medium text-foreground sm:text-xl">{contact.title}</p>
+        <p className="mt-4 max-w-sm leading-relaxed text-muted">{tagline}</p>
+        <p className="mt-3 flex items-center gap-1.5 text-sm text-muted">
+          <MapPin size={14} aria-hidden="true" />
+          {contact.location}
+        </p>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md backdrop-saturate-150 transition-transform hover:scale-[1.02]"
-              style={{
-                background: "color-mix(in srgb, var(--accent) 28%, transparent)",
-                borderColor: "color-mix(in srgb, var(--accent) 55%, transparent)",
-                boxShadow: "var(--glass-shadow)",
-              }}
-            >
-              View Projects
-              <ArrowRight size={16} className="text-accent" />
-            </a>
-          </motion.div>
+        {certifications.length > 0 && (
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <ul className="flex gap-2" aria-label="SAP certifications, verifiable on Credly">
+              {certifications.map((cert) => (
+                <li key={cert.name}>
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Verify ${cert.name} on Credly`}
+                    aria-label={`Verify ${cert.name} on Credly (opens in a new tab)`}
+                    className="block h-11 w-11 overflow-hidden rounded-md bg-surface ring-1 ring-border transition-transform duration-200 ease-out hover:-translate-y-0.5"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={cert.badgeImage} alt="" width={44} height={44} className="h-full w-full object-contain" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-snug">
+              <span className="block font-semibold whitespace-nowrap text-foreground">
+                {certifications.length} SAP certifications · {certYears}
+              </span>
+              <span className="text-muted">Each one verifiable on Credly</span>
+            </p>
+          </div>
+        )}
+
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a
+            href="#certifications"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-5 text-sm font-semibold text-accent-contrast transition-[filter,transform] duration-100 hover:brightness-110 active:scale-[0.97]"
+          >
+            <BadgeCheck size={17} aria-hidden="true" />
+            Verify certifications
+          </a>
+          <a
+            href={contact.resumeUrl}
+            download
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/40 hover:bg-surface"
+          >
+            <Download size={16} aria-hidden="true" />
+            Résumé
+          </a>
         </div>
 
-        <motion.div
-          variants={photoReveal}
-          className="order-1 relative mx-auto h-56 w-56 shrink-0 sm:h-72 sm:w-72 lg:order-2 lg:mx-0 lg:h-80 lg:w-80"
-        >
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 scale-110 rounded-full blur-2xl"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(59,167,255,0.35), rgba(59,167,255,0) 70%)",
-            }}
-          />
-          <div className="h-full w-full overflow-hidden rounded-full border-4 border-surface shadow-2xl ring-1 ring-border">
-            <Image
-              src="/images/profile-v2.jpg"
-              alt="Boopalan M"
-              width={800}
-              height={800}
-              priority
-              sizes="(min-width: 1024px) 320px, (min-width: 640px) 288px, 224px"
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </motion.div>
-      </motion.div>
-    </section>
+        <div className="mt-10">
+          <SideNav />
+        </div>
+      </div>
+
+      <div className="mt-10 flex items-center gap-1">
+        {SOCIALS.map(({ label, href, icon: Icon }) => {
+          const external = href.startsWith("http");
+          return (
+            <a
+              key={label}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              aria-label={external ? `${label} (opens in a new tab)` : label}
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-foreground"
+            >
+              <Icon size={20} />
+            </a>
+          );
+        })}
+        <span aria-hidden="true" className="mx-2 hidden h-5 w-px bg-border lg:block" />
+        <span className="hidden lg:block">
+          <ThemeToggle />
+        </span>
+      </div>
+    </header>
   );
 }

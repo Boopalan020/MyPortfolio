@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T06:40:34.006Z",
+  "title": "Design System: Boopalan M — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "day-ground": {
+        "role": "neutral",
+        "displayName": "Day Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#16181d",
+          "#2b2e36",
+          "#454953",
+          "#5c6270",
+          "#8b909b",
+          "#c9ccd3",
+          "#eef0f4",
+          "#ffffff"
+        ]
+      },
+      "day-surface": {
+        "role": "neutral",
+        "displayName": "Day Surface",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#16181d",
+          "#2b2e36",
+          "#454953",
+          "#5c6270",
+          "#8b909b",
+          "#c9ccd3",
+          "#eef0f4",
+          "#f6f7f9"
+        ]
+      },
+      "day-surface-hover": {
+        "role": "neutral",
+        "displayName": "Day Surface Hover",
+        "canonical": "#eef0f4"
+      },
+      "day-hairline": {
+        "role": "neutral",
+        "displayName": "Day Hairline",
+        "canonical": "#e4e6eb"
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#16181d"
+      },
+      "day-muted": {
+        "role": "neutral",
+        "displayName": "Day Muted",
+        "canonical": "#5c6270"
+      },
+      "link-blue": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#2453d6",
+        "tonalRamp": [
+          "#0e1d4d",
+          "#152d78",
+          "#1b40ad",
+          "#2453d6",
+          "#5a7fe6",
+          "#93abf0",
+          "#c9d6f8",
+          "#eef2fd"
+        ]
+      },
+      "link-blue-strong": {
+        "role": "primary",
+        "displayName": "Link Blue Strong",
+        "canonical": "#1b40ad"
+      },
+      "link-blue-soft": {
+        "role": "primary",
+        "displayName": "Link Blue Soft",
+        "canonical": "rgba(36, 83, 214, 0.08)",
+        "purpose": "Text selection only."
+      },
+      "day-on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent (day)",
+        "canonical": "#ffffff"
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (neutral)",
+        "canonical": "#0e0f11",
+        "tonalRamp": [
+          "#0e0f11",
+          "#16171a",
+          "#1d1e22",
+          "#26282c",
+          "#4b4e55",
+          "#9c9fa6",
+          "#c9cbd0",
+          "#e8e9ec"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#16171a"
+      },
+      "night-surface-hover": {
+        "role": "neutral",
+        "displayName": "Night Surface Hover",
+        "canonical": "#1d1e22"
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#26282c"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#e8e9ec"
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#9c9fa6"
+      },
+      "link-blue-night": {
+        "role": "primary",
+        "displayName": "Link Blue (night)",
+        "canonical": "#7ea4ff",
+        "tonalRamp": [
+          "#14244d",
+          "#21397a",
+          "#3457b0",
+          "#5079e0",
+          "#7ea4ff",
+          "#a9c2ff",
+          "#d2dfff",
+          "#eef3ff"
+        ]
+      },
+      "link-blue-night-strong": {
+        "role": "primary",
+        "displayName": "Link Blue Strong (night)",
+        "canonical": "#a9c2ff"
+      },
+      "link-blue-night-soft": {
+        "role": "primary",
+        "displayName": "Link Blue Soft (night)",
+        "canonical": "rgba(126, 164, 255, 0.12)",
+        "purpose": "Text selection only."
+      },
+      "night-on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent (night)",
+        "canonical": "#0e0f11"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the intro column only; 2.25rem, 3rem from sm."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 on desktop; on mobile a sticky 0.875rem bold uppercase bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Record titles: certifications, roles, projects, degrees, signatories."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "About summary and testimonial quotes."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Descriptions, meta lines, bullets, contact details."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Uppercase tabular period column in Experience, Projects, Education."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Desktop side-nav labels, uppercase, 0.1em tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-lift",
+        "value": "0 24px 48px -12px rgba(0,0,0,0.35)",
+        "purpose": "Project detail dialog, over a 50% black scrim."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 16px 32px -16px rgba(0,0,0,0.35)",
+        "purpose": "Mobile menu overlay hanging under the top bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for overlay entrances and the proof-arrives wash."
+      },
+      {
+        "name": "micro",
+        "value": "200ms ease-out",
+        "purpose": "Hover/focus feedback: arrow nudge, nav line growth, badge lift, card highlight."
+      },
+      {
+        "name": "press",
+        "value": "transform 100ms; scale(0.97) on :active",
+        "purpose": "Primary button press."
+      },
+      {
+        "name": "proof-arrive",
+        "value": "1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; 0–45% accent-soft fill + 45% accent hairline, no end keyframe; 110ms stagger per row",
+        "purpose": "Certification rows acknowledge arrival after a link to #certifications finishes scrolling (scrollend), via .proof-arrived from ProofArrival.tsx. Colour only; unchanged under reduced motion."
+      },
+      {
+        "name": "scrim-in",
+        "value": "background-color transparent → rgba(0,0,0,0.5), 200ms ease-out",
+        "purpose": "Dialog scrim; animates colour, not opacity."
+      },
+      {
+        "name": "dialog-in",
+        "value": "fade-in 140ms cubic-bezier(0.16, 1, 0.3, 1) + dialog-rise 280ms cubic-bezier(0.16, 1, 0.3, 1) (translateY(10px) scale(0.98) → none)",
+        "purpose": "Project dialog entrance."
+      },
+      {
+        "name": "menu-in",
+        "value": "fade-in 100ms cubic-bezier(0.16, 1, 0.3, 1) + menu-drop 180ms cubic-bezier(0.16, 1, 0.3, 1) (translateY(-6px) → none)",
+        "purpose": "Mobile menu overlay entrance."
+      },
+      {
+        "name": "theme-crossfade",
+        "value": "View Transition root, 260ms ease-out",
+        "purpose": "Theme switch; skipped under reduced motion or without support (0.2s colour transition on html/body instead)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-property limited to color, background-color, border-color, opacity, filter; dialog/menu keep fade only; scroll-behavior auto",
+        "purpose": "Keeps colour and opacity feedback, removes spatial movement."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid accent action; used once for Verify certifications.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/></svg>Verify certifications</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--accent); color: var(--accent-contrast); font-family: var(--font-sans), Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: filter 100ms, transform 100ms; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline-bordered secondary action; résumé downloads.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>Résumé</a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--foreground); font-family: var(--font-sans), Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: border-color 150ms, background-color 150ms; } .ds-btn-outline:hover { border-color: color-mix(in srgb, var(--foreground) 40%, transparent); background: var(--surface); } .ds-btn-outline:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "44px square muted icon; socials, theme toggle, menu, dialog close.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Switch to light mode\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg></button>",
+      "css": ".ds-icon-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-icon-btn:hover { background: var(--surface); color: var(--foreground); } .ds-icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Neutral outline pill for skills and project technologies; never accent-coloured, non-interactive.",
+      "html": "<ul class=\"ds-tags\"><li class=\"ds-tag\">SAP BTP</li><li class=\"ds-tag\">ABAP CDS</li><li class=\"ds-tag\">SAPUI5</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-tag { border-radius: 9999px; border: 1px solid var(--border); background: transparent; color: var(--muted); padding: 4px 12px; font-family: var(--font-sans), Inter, system-ui, sans-serif; font-size: 0.75rem; font-weight: 400; line-height: 1rem; }"
+    },
+    {
+      "name": "Certification Row",
+      "kind": "card",
+      "refersTo": "row-card",
+      "description": "Borderless row card that bleeds outward (negative margin = padding) and reveals hairline and surface on hover; badge, title, tabular meta, verify link. Hover the group to replay the proof-arrives wash (staggered).",
+      "html": "<div class=\"ds-proof\" style=\"display:grid;gap:12px\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-badge\"></span><span class=\"ds-row-body\"><span class=\"ds-row-title\">SAP Certified · Solution Architect – SAP BTP</span><span class=\"ds-row-meta\">Exam C_BTP_2502 · Issued Mar 2025</span><span class=\"ds-verify\">Verify on Credly<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></span></a><a class=\"ds-row\" style=\"--i:1\" href=\"#\"><span class=\"ds-row-badge\"></span><span class=\"ds-row-body\"><span class=\"ds-row-title\">SAP Certified · Solution Architect – SAP BTP</span><span class=\"ds-row-meta\">Exam C_BTP_2502 · Issued Mar 2025</span><span class=\"ds-verify\">Verify on Credly<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></span></a></div>",
+      "css": ".ds-row { display: flex; margin: 0 -16px; align-items: center; gap: 20px; padding: 16px; border-radius: 12px; border: 1px solid transparent; color: inherit; text-decoration: none; font-family: var(--font-sans), Inter, system-ui, sans-serif; transition: border-color 150ms, background-color 150ms; } .ds-row:hover { border-color: var(--border); background: var(--surface); } .ds-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .ds-row-badge { width: 72px; height: 72px; flex-shrink: 0; border-radius: 8px; background: var(--surface-hover); box-shadow: 0 0 0 1px var(--border); } .ds-row-body { display: block; min-width: 0; } .ds-row-title { display: block; font-weight: 600; line-height: 1.375; color: var(--foreground); } .ds-row-meta { display: block; margin-top: 4px; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; } .ds-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 0.875rem; font-weight: 500; color: var(--accent); } .ds-verify svg { transition: transform 200ms ease-out; } .ds-row:hover .ds-verify svg { transform: translate(2px, -2px); } @keyframes ds-proof-arrive { 0%, 45% { background-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); } } .ds-proof:hover .ds-row { animation: ds-proof-arrive 1.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms); }"
+    },
+    {
+      "name": "Quote Card",
+      "kind": "card",
+      "refersTo": "quote-card",
+      "description": "Testimonial with an always-visible hairline border.",
+      "html": "<figure class=\"ds-quote\"><blockquote><p>&ldquo;Reliable, thorough and quick to own the hard parts of a BTP rollout.&rdquo;</p></blockquote><figcaption><span><span class=\"ds-quote-name\">Colleague Name</span><span class=\"ds-quote-role\">Lead Consultant · Company</span></span><a class=\"ds-verify\" href=\"#\">Read on LinkedIn</a></figcaption></figure>",
+      "css": ".ds-quote { margin: 0; padding: 24px; border: 1px solid var(--border); border-radius: 12px; font-family: var(--font-sans), Inter, system-ui, sans-serif; } .ds-quote blockquote { margin: 0; line-height: 1.625; color: color-mix(in srgb, var(--foreground) 90%, transparent); } .ds-quote figcaption { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; } .ds-quote-name { display: block; font-weight: 600; color: var(--foreground); } .ds-quote-role { display: block; font-size: 0.875rem; color: var(--muted); } .ds-quote .ds-verify { font-size: 0.875rem; font-weight: 500; color: var(--accent); text-decoration: none; } .ds-quote .ds-verify:hover { text-decoration: underline; }"
+    },
+    {
+      "name": "Side Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Desktop section nav: indicator line grows from 32px to 64px and label brightens when active or hovered.",
+      "html": "<nav class=\"ds-sidenav\"><a href=\"#\"><span class=\"ds-line\"></span><span class=\"ds-label\">About</span></a><a href=\"#\" aria-current=\"location\"><span class=\"ds-line\"></span><span class=\"ds-label\">Certifications</span></a><a href=\"#\"><span class=\"ds-line\"></span><span class=\"ds-label\">Experience</span></a></nav>",
+      "css": ".ds-sidenav { display: flex; flex-direction: column; gap: 4px; font-family: var(--font-sans), Inter, system-ui, sans-serif; } .ds-sidenav a { display: flex; align-items: center; gap: 16px; padding: 6px 0; text-decoration: none; } .ds-line { height: 1px; width: 32px; background: color-mix(in srgb, var(--muted) 60%, transparent); transition: all 200ms ease-out; } .ds-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: color 150ms; } .ds-sidenav a:hover .ds-line, .ds-sidenav a:focus-visible .ds-line, .ds-sidenav a[aria-current] .ds-line { width: 64px; background: var(--foreground); } .ds-sidenav a:hover .ds-label, .ds-sidenav a[aria-current] .ds-label { color: var(--foreground); }"
+    },
+    {
+      "name": "Period Row",
+      "kind": "custom",
+      "description": "Shared 7.5rem tabular period column + content (Experience, Education); Experience adds a hairline-ruled engagement list.",
+      "html": "<div class=\"ds-period-row\"><p class=\"ds-period\">2021 — Present</p><div><h3 class=\"ds-period-title\">Senior Consultant</h3><p class=\"ds-period-sub\">Company · Chennai, India</p><ul class=\"ds-engagements\"><li>S/4HANA migration<span>Jan 2024 – Present</span></li><li>BTP automation rollout<span>Mar 2023 – Dec 2023</span></li></ul></div></div>",
+      "css": ".ds-period-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 8px 24px; font-family: var(--font-sans), Inter, system-ui, sans-serif; } .ds-period { margin: 0; padding-top: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.025em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; } .ds-period-title { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.375; color: var(--foreground); } .ds-period-sub { margin: 2px 0 0; font-size: 0.875rem; color: var(--muted); } .ds-engagements { margin: 16px 0 0; padding: 0 0 0 16px; list-style: none; border-left: 1px solid var(--border); display: grid; gap: 8px; } .ds-engagements li { font-size: 0.875rem; line-height: 1.375; color: color-mix(in srgb, var(--foreground) 90%, transparent); } .ds-engagements span { display: block; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Index",
+    "overview": "The category standard, played straight. The page is a well-set index of one person's work: a sticky intro column on the left that never moves, and a reading column on the right that scrolls through About, the proof, and the record. The craft bar is brittanychiang.com and rauno.me: the quality lives in spacing, type weight, hairlines and small, exact hover responses, not in decoration.\n\nThe ground is neutral in both themes: pure white by day, a cool near-black by night, following the system preference with a toggle. One blue does every job that means \"you can act here\": the primary button, links, the \"Verify on Credly\" and \"Read on LinkedIn\" actions, project titles on hover, the active state, focus rings, caret and selection. Tags are neutral. Everything else is ink, muted ink and hairlines. Density is calm and list-like; most records are rows that only reveal their card edge on hover, and that card bleeds outward so the row content stays flush with the section heading.\n\nIt replaces a rejected ornamental \"security-printed credential\" world and refuses its devices: no guilloché, no seals, no engraved rules, no tinted or filtered photos, no colour per section, no glow, no particles, no ambient motion.\n\nMotion is answer, never ambience: nothing moves on its own, and every animation responds to something the visitor did. Most of it is 100–200ms hover, press and focus feedback. There is one focal moment, \"proof arrives\": when the visitor follows a link to Certifications, each certification row briefly takes an accent wash and hairline in turn after the scroll has finished, then settles back. Overlays (the project dialog, the mobile menu) arrive with a fast fade plus a short rise or drop on `cubic-bezier(0.16, 1, 0.3, 1)`, and switching theme cross-fades. Under reduced motion, colour and opacity feedback stays and all spatial movement is removed.",
+    "keyCharacteristics": [
+      "Neutral ground (white / near-black) with one blue accent, theme follows the system.",
+      "Inter throughout; hierarchy from weight and size, tabular numerals for dates and stats.",
+      "Hairline borders and soft surface fills instead of shadows.",
+      "12px rounded cards that are borderless at rest and highlight on hover.",
+      "Two-column desktop: sticky intro with the section nav, scrolling main.",
+      "Motion only answers a visitor action: micro-feedback, one \"proof arrives\" wash, overlay entrances, a theme cross-fade."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"actionable or verifiable\" and nothing else. Colour never encodes section or category, so tags and skills are neutral outline pills: the legacy tone variables (`teal`, `amber`, `violet`, `rose`, `emerald` and their `-strong`/`-soft` variants) all alias the accent in `globals.css`, and any new section uses the same blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Ground Rule",
+        "body": "Both grounds are neutral; the night ground and its surfaces are a near-neutral near-black (`#0e0f11`, with only a trace of cool), never tinted blue, green, warm or saturated. No gradients on the ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Dates Rule",
+        "body": "Every date, period, exam code and count uses tabular numerals so columns of dates align.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Inter only. Hierarchy is weight, size and ink/muted contrast; no display serif, no mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards are flat at rest and gain a hairline border and surface fill on hover. Shadows are reserved for overlays that truly sit above the page (the dialog and the mobile menu).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the one accent for every actionable or verifiable thing and nothing else.",
+      "Do keep cards borderless at rest and reveal the hairline border and surface fill on hover, bleeding the card outward so content aligns flush with headings.",
+      "Do align dates in the shared 7.5rem period column with tabular numerals.",
+      "Do make every motion answer a visitor action: 100–200ms ease-out hover, press and focus responses (arrow nudge, card highlight, nav line growth, badge lift, 0.97 press), overlay entrances on `cubic-bezier(0.16, 1, 0.3, 1)`, and the 260ms theme cross-fade.",
+      "Do keep reduced motion as colour and opacity only: drop rises, drops, scale and smooth scrolling, and keep the fades and the \"proof arrives\" wash.",
+      "Do keep every touch target at least 44px.",
+      "Do show the portrait in its natural colour, unfiltered, in a circle with a hairline ring.",
+      "Do use the \"[B]\" logo rasters as supplied (`logo-light.png` / `logo-dark.png`, swapped by theme)."
+    ],
+    "donts": [
+      "Don't colour sections or tags; the tone props are inert and tags are neutral outline pills.",
+      "Don't add ornament: no guilloché, seals, engraved double rules, microprint, or decorative line work.",
+      "Don't tint, grayscale, blend or vignette photos.",
+      "Don't use glow, particles, gradient fills, backdrop blur, or soft drop shadows on cards; sticky bars are solid ground.",
+      "Don't add ambient, looping, on-load or scroll-position-triggered motion; nothing animates on its own.",
+      "Don't give an arrival animation a fixed end state; it settles back into the element's own rest or hover style.",
+      "Don't introduce a second typeface or a mono for data; tabular Inter carries numbers.",
+      "Don't recolour or redraw the \"[B]\" logo."
+    ]
+  }
+}
