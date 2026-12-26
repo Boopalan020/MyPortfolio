@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-
-type Theme = "dark" | "light";
-const STORAGE_KEY = "theme";
+import { STORAGE_KEY, systemTheme, type Theme } from "@/lib/theme";
 
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);
@@ -20,25 +18,11 @@ function getServerSnapshot(): Theme {
   return "dark";
 }
 
-const systemQuery = () => window.matchMedia("(prefers-color-scheme: light)");
-const systemTheme = (): Theme => (systemQuery().matches ? "light" : "dark");
-
-function readStored(): Theme | null {
-  try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-/** The scheme to render: an explicit override if one is stored, otherwise the system preference. */
-const resolvedTheme = (): Theme => readStored() ?? systemTheme();
-
 /**
  * Two-state toggle over three states (system / light / dark): flip to the opposite of what is
  * rendered; if that matches the system preference, drop the override so the site follows the
  * system again, otherwise store it. A stored value that the system later happens to match is kept.
+ * (Page-wide syncing with the system and other tabs lives in ThemeSync, mounted once.)
  */
 function applyToggle(target: Theme) {
   try {
@@ -63,23 +47,6 @@ function toggleTheme(current: Theme) {
 
 export default function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  // Keep the page in step with the system (when not overridden) and with other open tabs.
-  useEffect(() => {
-    const sync = () => {
-      document.documentElement.dataset.theme = resolvedTheme();
-    };
-    const query = systemQuery();
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY || e.key === null) sync();
-    };
-    query.addEventListener("change", sync);
-    window.addEventListener("storage", onStorage);
-    return () => {
-      query.removeEventListener("change", sync);
-      window.removeEventListener("storage", onStorage);
-    };
-  }, []);
 
   return (
     <button

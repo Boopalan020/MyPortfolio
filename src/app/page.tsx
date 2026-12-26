@@ -25,7 +25,7 @@ export default function Home() {
       <Navbar />
       <div className="mx-auto w-full max-w-6xl px-6 lg:flex lg:gap-16 lg:px-12">
         <Hero />
-        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 pb-12 outline-none lg:w-[54%] lg:py-24">
+        <main id="main" tabIndex={-1} className="flex-1 scroll-mt-20 pb-12 lg:w-[54%] lg:py-24">
           <About />
           <Certifications />
           <ProofArrival />

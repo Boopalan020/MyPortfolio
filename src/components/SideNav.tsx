@@ -31,9 +31,12 @@ export default function SideNav() {
       };
       const frame = requestAnimationFrame(sync);
       document.addEventListener("scrollend", sync);
+      // a resize (e.g. widening past lg, zoom) changes what is in view without any scroll
+      window.addEventListener("resize", sync);
       return () => {
         cancelAnimationFrame(frame);
         document.removeEventListener("scrollend", sync);
+        window.removeEventListener("resize", sync);
       };
     }
 
@@ -58,10 +61,21 @@ export default function SideNav() {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-    window.addEventListener("scrollend", pick);
+    // Re-check the bottom-of-page rule when scrolling settles; without `scrollend` (older Safari),
+    // fall back to a rAF-throttled scroll listener. Resizes are re-checked too.
+    let frame = 0;
+    const pickSoon = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(pick);
+    };
+    const settleEvent = "onscrollend" in window ? "scrollend" : "scroll";
+    window.addEventListener(settleEvent, pickSoon, { passive: true });
+    window.addEventListener("resize", pickSoon);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scrollend", pick);
+      cancelAnimationFrame(frame);
+      window.removeEventListener(settleEvent, pickSoon);
+      window.removeEventListener("resize", pickSoon);
     };
   }, []);
 
