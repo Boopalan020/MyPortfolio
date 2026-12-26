@@ -29,7 +29,7 @@ export default function Hero() {
           alt={`Portrait of ${contact.name}`}
           width={800}
           height={800}
-          priority
+          preload
           sizes="96px"
           className="h-20 w-20 rounded-full object-cover ring-1 ring-border sm:h-24 sm:w-24 lg:h-20 lg:w-20"
         />

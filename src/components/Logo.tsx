@@ -28,7 +28,6 @@ export default function Logo({ size = 32, className }: { size?: number; classNam
       alt="Boopalan M logo"
       width={size}
       height={size}
-      priority
       className={`shrink-0 rounded-full ${className ?? ""}`}
     />
   );
