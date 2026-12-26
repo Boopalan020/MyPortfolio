@@ -69,71 +69,91 @@ export default function ProjectsCarousel({ projects }: { projects: FeaturedProje
   );
 }
 
+/** Light dismiss (click outside) is native via closedby="any"; this covers browsers without it (Safari). */
+function useLightDismissFallback(ref: React.RefObject<HTMLDialogElement | null>) {
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    // Test the pointer position, not event.target: the dialog is also the target for its own padding.
+    const outside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    const onDown = (e: PointerEvent) => {
+      pressedOutside = outside(e);
+    };
+    // Require press and release outside, so a text-selection drag ending on the backdrop doesn't dismiss.
+    const onUp = (e: PointerEvent) => {
+      if (pressedOutside && outside(e)) dialog.close();
+    };
+    dialog.addEventListener("pointerdown", onDown);
+    dialog.addEventListener("pointerup", onUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onDown);
+      dialog.removeEventListener("pointerup", onUp);
+    };
+  }, [ref]);
+}
+
+/**
+ * Native modal <dialog>: the browser provides focus containment, an inert page, the top layer,
+ * Esc / back-gesture dismissal and focus return to the card that opened it.
+ */
 function ProjectModal({ project, onClose }: { project: FeaturedProject | null; onClose: () => void }) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const previouslyFocused = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useLightDismissFallback(dialogRef);
 
   useEffect(() => {
-    if (!project) return;
-    previouslyFocused.current = document.activeElement as HTMLElement;
-    closeButtonRef.current?.focus();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = overflow;
-      previouslyFocused.current?.focus();
-    };
-  }, [project, onClose]);
-
-  if (!project) return null;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (project && !dialog.open) dialog.showModal();
+    if (!project && dialog.open) dialog.close();
+  }, [project]);
 
   return (
-    <div className="scrim-in fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-modal-title"
-        onClick={(e) => e.stopPropagation()}
-        className="dialog-in max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-background p-6 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] sm:p-7"
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 id="project-modal-title" className="text-lg font-semibold leading-snug text-foreground">
-              {project.name}
-            </h3>
-            <p className="tabular mt-1 text-sm text-muted">
-              {project.company} · {project.period}
-            </p>
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby="project-modal-title"
+      onClose={onClose}
+      className="project-dialog dialog-in m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-border bg-background p-6 text-foreground shadow-[0_24px_48px_-12px_rgba(0,0,0,0.35)] sm:p-7"
+    >
+      {project && (
+        <>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 id="project-modal-title" className="text-lg font-semibold leading-snug text-foreground">
+                {project.name}
+              </h1>
+              <p className="tabular mt-1 text-sm text-muted">
+                {project.company} · {project.period}
+              </p>
+            </div>
+            <form method="dialog">
+              <button
+                autoFocus
+                aria-label="Close"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-foreground"
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </form>
           </div>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-foreground"
-          >
-            <X size={18} />
-          </button>
-        </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">{project.description}</p>
 
-        <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-border">
-          {project.highlights.map((point, i) => (
-            <li key={i}>{point}</li>
-          ))}
-        </ul>
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-border">
+            {project.highlights.map((point, i) => (
+              <li key={i}>{point}</li>
+            ))}
+          </ul>
 
-        <div className="mt-5 border-t border-border pt-4">
-          <Tags tags={project.tags} />
-        </div>
-      </div>
-    </div>
+          <div className="mt-5 border-t border-border pt-4">
+            <Tags tags={project.tags} />
+          </div>
+        </>
+      )}
+    </dialog>
   );
 }

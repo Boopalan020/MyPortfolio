@@ -5,6 +5,10 @@
  * Dark tokens on :root, light under data-theme="light"; the theme follows the system by default.
  */
 :root {
+  /* Native UI (scrollbars, form controls, canvas) follows the active theme. The theme-init script
+     sets data-theme from the stored choice or the system preference; without JS the dark tokens apply. */
+  color-scheme: dark;
+
   --background: #0e0f11;
   --surface: #16171a;
   --surface-hover: #1d1e22;
@@ -19,6 +23,8 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
+
   --background: #ffffff;
   --surface: #f6f7f9;
   --surface-hover: #eef0f4;
@@ -127,6 +133,26 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
+/* Skip link: visually hidden until focused, then a fixed pill at the top-left (page doesn't shift). */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 80;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible,
+.skip-link:focus {
+  transform: none;
+}
+
 /* ---- Motion: nothing moves on its own; everything answers a visitor action ---- */
 
 /*
@@ -170,8 +196,19 @@ p {
   }
 }
 
-.scrim-in {
+/* Native modal dialog: the backdrop is the scrim. */
+.project-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
   animation: scrim-in 200ms ease-out;
+}
+
+/* Keep scrolling inside the dialog from scrolling the page behind it (no overflow:hidden on body). */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dialog-in {

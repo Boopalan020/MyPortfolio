@@ -19,7 +19,7 @@ const SOCIALS = [
 /** Intro column: sticky on desktop, the top of the page on mobile. */
 export default function Hero() {
   return (
-    <header
+    <div
       id="hero"
       className="flex flex-col justify-between pt-10 pb-8 lg:sticky lg:top-0 lg:h-screen lg:w-[46%] lg:py-16"
     >
@@ -114,6 +114,6 @@ export default function Hero() {
           <ThemeToggle />
         </span>
       </div>
-    </header>
+    </div>
   );
 }

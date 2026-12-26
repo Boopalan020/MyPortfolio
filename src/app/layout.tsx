@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -13,6 +13,11 @@ const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
 });
+
+// Tells the browser both schemes are supported before CSS loads (themes scrollbars, form controls, canvas).
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
